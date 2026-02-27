@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>kanmani's B"day</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: #fff0f5;
+  color: #333;
+  overflow-x: hidden;
+}
+
+/* HERO */
+.hero {
+  height: 120vh;
+  background: url("profile.jpeg") no-repeat center center/cover;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  text-align: center;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: rgba(255,182,193,0.6);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  color: white;
+}
+
+.hero h1 {
+  font-size: 50px;
+}
+
+/* SECTION */
+section {
+  padding: 80px 20px;
+  text-align: center;
+}
+
+h2 {
+  color: #e75480;
+  margin-bottom: 40px;
+}
+
+/* GALLERY */
+.gallery {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 30px;
+}
+
+.card {
+  background: white;
+  width: 380px;
+  border-radius: 20px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+  overflow: hidden;
+}
+
+.card img {
+  width: 100%;
+  height: 550px;
+  object-fit: cover;
+  cursor: pointer;
+}
+
+.caption {
+  padding: 15px;
+  font-size: 14px;
+}
+
+.caption strong {
+  display: block;
+  color: #e75480;
+  margin-bottom: 5px;
+}
+
+/* BUTTON */
+button {
+  padding: 14px 35px;
+  background: #e75480;
+  color: white;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #ff85a2;
+}
+
+/* SURPRISE PAGE */
+#surprisePage {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  width: 100%;
+  background: #fff0f5;
+  z-index: 999;
+  padding-top: 120px;
+  opacity: 0;
+  visibility: hidden;
+  transition: 0.6s;
+  display:flex;
+  flex-direction:column;
+  overflow-y:auto;
+  pointer-events: none;
+}
+
+#surprisePage.active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+.surprise-title {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 50px;
+  font-weight: bold;
+  color: #e75480;
+  text-align: center;
+}
+.surprise-message {
+  padding: 60px 20px;
+  max-width: 800px;
+  margin: auto;
+  font-size: 20px;
+  line-height: 1.8;
+  text-align: center;
+}
+
+/* LIGHTBOX */
+#lightbox {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.9);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+#lightbox img {
+  max-width: 90%;
+  max-height: 80%;
+  border-radius: 15px;
+}
+
+/* HEARTS */
+.heart {
+  position: fixed;
+  top: 100vh;
+  color: #ff4d6d;
+  font-size: 24px;
+  animation: floatUp linear forwards;
+}
+
+@keyframes floatUp {
+  to {
+    transform: translateY(-120vh);
+    opacity: 0;
+  }
+}
+
+footer {
+  background: #ffe4ec;
+  padding: 20px;
+  text-align: center;
+}
+/* KISS ANIMATION */
+/* FINAL SCREEN */
+#finalScreen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  background: #fff0f5;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  text-align: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: 0.6s ease;
+  z-index: 5000;
+  
+}
+
+#finalScreen.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+.final-text {
+  font-size: 36px;
+  color: #e75480;
+  font-weight: bold;
+  margin-bottom: 30px;
+}
+
+/* KISS */
+.kiss {
+  position: fixed;
+  bottom: 0;
+  font-size: 28px;
+  animation: kissFly 3s linear forwards;
+  z-index: 6000;
+}
+
+@keyframes kissFly {
+  0% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(-250px); opacity: 0; }
+}
+
+
+</style>
+</head>
+
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-content">
+    <h1>Happiestt Birthday MY Dear Soul🫂🧿</h1>
+    <p>Always be with me forever and together 👣</p>
+  </div>
+</div>
+
+<!-- GALLERY -->
+<section>
+  <h2>Our Beautiful Memories 😍</h2>
+  <div class="gallery">
+
+    <div class="card">
+      <img src="ekk.jpeg" onclick="openLightbox(this.src)">
+      <div class="caption">
+      </div>
+    </div>
+    <div class="card">
+      <img src="dho.jpeg" onclick="openLightbox(this.src)">
+      <div class="caption">
+      </div>
+    </div>
+    <div class="card">
+      <img src="sae.jpeg" onclick="openLightbox(this.src)">
+      <div class="caption">
+      </div>
+    </div>
+    <div class="card">
+      <img src="char.jpeg" onclick="openLightbox(this.src)">
+      <div class="caption">
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="paanch.jpeg" onclick="openLightbox(this.src)">
+      <div class="caption">
+      </div>
+    </div>
+    <div class="card">
+      <img src="theen.jpeg" onclick="openLightbox(this.src)">
+      <div class="caption">
+      </div>
+    </div>
+    <div class="card">
+      <img src="saath.jpeg" onclick="openLightbox(this.src)">
+      <div class="caption">
+      </div>
+    </div>
+    <div class="card">
+      <img src="aat.jpeg" onclick="openLightbox(this.src)">
+      <div class="caption">
+      </div>
+    </div>
+    <div class="card">
+      <img src="now.jpeg" onclick="openLightbox(this.src)">
+      <div class="caption">
+      </div>
+    </div>
+
+    
+<div class="card">
+      <img src="dhas.jpeg" onclick="openLightbox(this.src)">
+      <div class="caption">
+      </div>
+    </div>
+<div class="card">
+      <img src="padhinonu.jpeg" onclick="openLightbox(this.src)">
+      <div class="caption">
+      </div>
+    </div>
+<div class="card">
+      <img src="panirandu.jpeg" onclick="openLightbox(this.src)">
+      <div class="caption">
+      </div>
+    </div>
+<div class="card">
+      <img src="padhi3.jpeg" onclick="openLightbox(this.src)">
+      <div class="caption">
+      </div>
+    </div>
+    
+
+<div class="card">
+      <img src="pathi4.jpeg" onclick="openLightbox(this.src)">
+      <div class="caption">
+      </div>
+    </div>
+    
+
+
+<div class="card">
+      <img src="pathi5.jpeg" onclick="openLightbox(this.src)">
+      <div class="caption">
+      </div>
+    </div>
+
+
+
+  </div>
+</section>
+
+<!-- SURPRISE -->
+<section>
+  <h2>Special Surprise 💌</h2>
+  <button onclick="openSurprise()">Click Here</button>
+</section>
+
+<div id="surprisePage">
+  <div class="surprise-title">
+  You Are My favourite forever kanmanii💎😘     
+           Happy happy birthday and lotsss of huggsss,Ne en life la romba romba 
+           importanat and specail kavya..
+           unaku epovum naa irukaen,irupaen....
+           edhukum kavala padadha,seriya...
+        </div>
+  <div class="surprise-message">
+
+  <p>
+    
+  </p>
+  <br>
+  <button onclick="closeSurprise()">Close</button>
+</div>
+<div id="finalScreen">
+  <div class="final-text">
+    Once Again Happiest Birthdayyy kavyaaa💗🥳😘
+    <br>
+    You made my entire life more beautiful and colourful😘🫂
+  </div>
+
+  <div class="kiss-container"></div>
+</div>
+
+<!-- LIGHTBOX -->
+<div id="lightbox" onclick="closeLightbox()">
+  <img id="lightboxImg">
+</div>
+
+<!-- MUSIC -->
+<audio id="normalMusic" loop>
+  <source src="kavya audio.mpeg" type="audio/mpeg">
+</audio>
+<audio id="surpriseMusic" loop>
+  <source src="kavya spl audio.mp4" type="audio/mp4">
+</audio>
+
+<footer>Made with Love 💕</footer>
+
+<script>
+
+const normalMusic = document.getElementById("normalMusic");
+const surpriseMusic = document.getElementById("surpriseMusic");
+
+/* Auto play fix */
+window.addEventListener("load", () => {
+  normalMusic.muted = false;
+  normalMusic.volume = 0.5;
+  normalMusic.play().catch(() => {
+    // Browser block panna first click la start aagum
+    document.addEventListener("click", () => {
+      normalMusic.play();
+    }, { once: true });
+  });
+});
+
+/* SURPRISE OPEN */
+function openSurprise() {
+  document.getElementById("surprisePage").classList.add("active");
+
+  normalMusic.pause();
+  normalMusic.currentTime = 0;
+
+  surpriseMusic.volume = 0.5;
+  surpriseMusic.play();
+}
+
+/* SURPRISE CLOSE */
+
+function closeSurprise() {
+
+  const surprisePage = document.getElementById("surprisePage");
+  const finalScreen = document.getElementById("finalScreen");
+
+  // Close surprise page
+  surprisePage.classList.remove("active");
+
+  // Stop surprise music
+  surpriseMusic.pause();
+  surpriseMusic.currentTime = 0;
+
+  // Start normal music
+  normalMusic.volume = 0.5;
+  normalMusic.play();
+
+  // Small delay for smooth transition
+  setTimeout(() => {
+
+    // Show final screen
+    finalScreen.classList.add("show");
+
+    // Start kiss animation
+    const kissInterval = setInterval(createKiss, 300);
+
+    // Keep final screen for 10 seconds
+    setTimeout(() => {
+      finalScreen.classList.remove("show");
+      clearInterval(kissInterval);
+    }, 10000);
+
+  }, 300);
+}
+/* LIGHTBOX */
+function openLightbox(src) {
+  document.getElementById("lightbox").style.display = "flex";
+  document.getElementById("lightboxImg").src = src;
+}
+
+function closeLightbox() {
+  document.getElementById("lightbox").style.display = "none";
+}
+
+/* FLOATING HEARTS FIXED */
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerHTML = "💗";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration = (3 + Math.random() * 3) + "s";
+  document.body.appendChild(heart);
+
+  setTimeout(() => {
+    heart.remove();
+  }, 6000);
+}
+
+setInterval(createHeart, 400);
+/* KISS FUNCTION */
+function createKiss() {
+  const kiss = document.createElement("div");
+  kiss.classList.add("kiss");
+  kiss.innerHTML = "🎈";
+
+  kiss.style.left = Math.random() * 100 + "vw";
+
+  document.body.appendChild(kiss);
+
+  setTimeout(() => {
+    kiss.remove();
+  }, 3000);
+}
+
+</script>
+
+</body>
+</html>
